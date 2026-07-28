@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyQL Syntax Highlighting — Download</title>
+<meta name="description" content="Download the KeyQL Syntax Highlighting extension for Visual Studio Code (.vsix).">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f7f9;
+    --fg: #16191d;
+    --fg-muted: #5b6470;
+    --border: #e3e6ea;
+    --accent: #0b5fd0;
+    --accent-fg: #ffffff;
+    --code-bg: #f2f4f7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171b;
+      --bg-soft: #1b1f24;
+      --fg: #e8eaed;
+      --fg-muted: #9aa4b0;
+      --border: #2c323a;
+      --accent: #4a9bff;
+      --accent-fg: #0d1117;
+      --code-bg: #21262d;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0 1.25rem 4rem;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 44rem; margin: 0 auto; }
+  header { padding: 3.5rem 0 2rem; border-bottom: 1px solid var(--border); }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; letter-spacing: -0.02em; }
+  .tagline { color: var(--fg-muted); margin: 0; font-size: 1.05rem; }
+  h2 { font-size: 1.15rem; margin: 2.5rem 0 .75rem; letter-spacing: -0.01em; }
+  p { margin: 0 0 1rem; }
+  a { color: var(--accent); }
+  .download {
+    display: inline-flex; align-items: center; gap: .6rem;
+    margin: 1.75rem 0 .5rem; padding: .85rem 1.4rem;
+    background: var(--accent); color: var(--accent-fg);
+    font-size: 1.05rem; font-weight: 600; text-decoration: none;
+    border-radius: .5rem;
+  }
+  .download:hover { filter: brightness(1.08); }
+  .meta { color: var(--fg-muted); font-size: .875rem; margin: 0; }
+  code, pre {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: .875rem;
+  }
+  code { background: var(--code-bg); padding: .15em .4em; border-radius: .25rem; }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    padding: .9rem 1rem; border-radius: .5rem;
+    overflow-x: auto; margin: 0 0 1rem;
+  }
+  pre code { background: none; padding: 0; }
+  ol { padding-left: 1.25rem; }
+  li { margin-bottom: .5rem; }
+  .table-scroll { overflow-x: auto; margin-bottom: 1rem; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; }
+  th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--border); }
+  th { font-weight: 600; white-space: nowrap; }
+  td code { white-space: nowrap; }
+  footer {
+    margin-top: 3rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--fg-muted); font-size: .875rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>KeyQL Syntax Highlighting</h1>
+  <p class="tagline">A Visual Studio Code extension for Microsoft's Keyword Query Language (KeyQL / KQL) — syntax highlighting plus a document formatter.</p>
+</header>
+
+<a class="download" href="keql-syntax-0.1.0.vsix" download>Download keql-syntax-0.1.0.vsix</a>
+<p class="meta">Version 0.1.0 · ~11 KB · requires VS Code 1.60 or newer · MIT licensed</p>
+
+<h2>Install it</h2>
+<p>From a terminal:</p>
+<pre><code>code --install-extension keql-syntax-0.1.0.vsix</code></pre>
+<p>Or from inside VS Code:</p>
+<ol>
+  <li>Open the <strong>Extensions</strong> view (<code>Cmd/Ctrl+Shift+X</code>).</li>
+  <li>Click the <code>…</code> menu at the top of the panel.</li>
+  <li>Choose <strong>Install from VSIX…</strong> and pick the downloaded file.</li>
+  <li>Reload VS Code, then open any <code>.keql</code> or <code>.kql</code> file.</li>
+</ol>
+
+<h2>What it highlights</h2>
+<p>The color scheme mirrors SQL, so it looks familiar in whatever theme you already use.</p>
+<div class="table-scroll">
+<table>
+  <thead>
+    <tr><th>Element</th><th>Example</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Logical operators</td><td><code>AND</code> <code>OR</code> <code>NOT</code></td></tr>
+    <tr><td>Proximity / ranking</td><td><code>NEAR</code> <code>ONEAR</code> <code>XRANK</code> <code>WORDS</code></td></tr>
+    <tr><td>Property names</td><td><code>author:</code> <code>filetype:</code> <code>size</code></td></tr>
+    <tr><td>Comparison operators</td><td><code>:</code> <code>=</code> <code>&lt;&gt;</code> <code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code></td></tr>
+    <tr><td>Quoted phrases</td><td><code>"exact phrase"</code></td></tr>
+    <tr><td>Numbers and dates</td><td><code>1024</code> <code>2026-01-01</code></td></tr>
+    <tr><td>Booleans</td><td><code>true</code> <code>false</code></td></tr>
+    <tr><td>Wildcards</td><td><code>report*</code></td></tr>
+    <tr><td>Comments</td><td><code>// …</code></td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Formatting</h2>
+<p>Run <strong>Format Document</strong> to normalize operator casing and spacing and break grouped expressions onto indented lines:</p>
+<pre><code>(author:"Jane" OR author:"John") AND NOT filetype:pdf</code></pre>
+<p>becomes</p>
+<pre><code>(
+    author:"Jane"
+    OR author:"John"
+)
+AND NOT filetype:pdf</code></pre>
+<p>To format on save, add <code>"[keql]": { "editor.formatOnSave": true }</code> to your settings.</p>
+
+<footer>
+  <p>Source, issues, and older versions: <a href="https://github.com/saltypoison/keql-syntax">github.com/saltypoison/keql-syntax</a> · <a href="https://github.com/saltypoison/keql-syntax/releases">Releases</a></p>
+</footer>
+
+</div>
+</body>
+</html>

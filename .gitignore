@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+*.log
+
+# Built package — the release copy lives in docs/ and on the Releases page.
+/keql-syntax-*.vsix
+
+# Local working queries — not generic samples, kept out of the public repo.
+examples/ashSample*.keql

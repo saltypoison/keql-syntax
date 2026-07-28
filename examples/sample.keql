@@ -1,0 +1,27 @@
+// Sample KeyQL queries demonstrating syntax highlighting
+
+// Simple free-text keywords
+budget forecast 2026
+
+// Property restrictions with different comparison operators
+author:"John Smith" AND filetype:docx
+size>=10240 AND size<=1048576
+LastModifiedTime>=2026-01-01 AND LastModifiedTime<2026-07-15
+title:report* OR title:summary*
+
+// Boolean logic with grouping
+(author:"Jane Doe" OR author:"John Smith") AND NOT filetype:pdf
+
+// Proximity and ranking operators
+"quarterly earnings" NEAR(5) "guidance"
+sharepoint ONEAR(3) migration
+apple XRANK(cb=100) fruit
+
+// Synonym expansion
+WORDS(car, automobile, vehicle)
+
+// Wildcards and phrases
+contenttype:"Project Plan*" AND status<>closed
+
+// Boolean value and numeric comparison
+IsDocument:true AND ViewCount>1000

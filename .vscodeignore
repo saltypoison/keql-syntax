@@ -1,0 +1,8 @@
+.vscode/**
+.gitignore
+.github/**
+docs/**
+build_vsix.py
+**/*.map
+scratchpad/**
+test*.py

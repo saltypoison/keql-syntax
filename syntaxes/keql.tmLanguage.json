@@ -1,0 +1,101 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "KeyQL",
+  "scopeName": "source.keql",
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#strings" },
+    { "include": "#logical-operators" },
+    { "include": "#proximity-operators" },
+    { "include": "#property-restriction" },
+    { "include": "#comparison-operators" },
+    { "include": "#dates" },
+    { "include": "#numbers" },
+    { "include": "#booleans" },
+    { "include": "#parameters" },
+    { "include": "#wildcard" },
+    { "include": "#grouping" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.keql",
+          "match": "//.*$"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.keql",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.keql",
+          "match": "\\\\."
+        },
+        {
+          "name": "keyword.operator.wildcard.keql",
+          "match": "\\*"
+        }
+      ]
+    },
+    "logical-operators": {
+      "name": "keyword.operator.logical.keql",
+      "match": "\\b(AND|OR|NOT)\\b"
+    },
+    "proximity-operators": {
+      "name": "keyword.operator.word.keql",
+      "match": "\\b(NEAR|ONEAR|XRANK|WORDS)\\b"
+    },
+    "property-restriction": {
+      "match": "\\b([A-Za-z_][A-Za-z0-9_.]*)\\s*(:|=|<>|<=|>=|<|>)",
+      "captures": {
+        "1": { "name": "entity.other.attribute-name.keql" },
+        "2": { "name": "keyword.operator.comparison.keql" }
+      }
+    },
+    "comparison-operators": {
+      "name": "keyword.operator.comparison.keql",
+      "match": "(<>|<=|>=|<|>|=|:)"
+    },
+    "dates": {
+      "name": "constant.numeric.date.keql",
+      "match": "\\b\\d{4}-\\d{2}-\\d{2}(T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z?)?\\b"
+    },
+    "numbers": {
+      "name": "constant.numeric.keql",
+      "match": "\\b\\d+(\\.\\d+)?\\b"
+    },
+    "booleans": {
+      "name": "constant.language.boolean.keql",
+      "match": "\\b(true|false)\\b"
+    },
+    "parameters": {
+      "comment": "Named parameters inside operators such as XRANK(cb=100) or NEAR(n=5)",
+      "match": "\\b([A-Za-z_][A-Za-z0-9_]*)\\s*(=)",
+      "captures": {
+        "1": { "name": "variable.parameter.keql" },
+        "2": { "name": "keyword.operator.assignment.keql" }
+      }
+    },
+    "wildcard": {
+      "name": "keyword.operator.wildcard.keql",
+      "match": "\\*"
+    },
+    "grouping": {
+      "name": "meta.group.keql",
+      "begin": "\\(",
+      "end": "\\)",
+      "beginCaptures": {
+        "0": { "name": "punctuation.section.group.begin.keql" }
+      },
+      "endCaptures": {
+        "0": { "name": "punctuation.section.group.end.keql" }
+      },
+      "patterns": [
+        { "include": "$self" }
+      ]
+    }
+  }
+}

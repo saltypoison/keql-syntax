@@ -1,0 +1,50 @@
+{
+  "name": "keql-syntax",
+  "displayName": "KeyQL Syntax Highlighting",
+  "description": "Syntax highlighting for Microsoft's Keyword Query Language (KeyQL).",
+  "version": "0.1.0",
+  "publisher": "keql-tools",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.60.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:keql"
+  ],
+  "keywords": [
+    "KeyQL",
+    "KQL",
+    "Keyword Query Language",
+    "SharePoint",
+    "Microsoft Search"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "keql",
+        "aliases": [
+          "KeyQL",
+          "Keyword Query Language",
+          "keql"
+        ],
+        "extensions": [
+          ".keql",
+          ".kql"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "keql",
+        "scopeName": "source.keql",
+        "path": "./syntaxes/keql.tmLanguage.json"
+      }
+    ]
+  }
+}
